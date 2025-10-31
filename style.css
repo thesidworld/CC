@@ -1,0 +1,209 @@
+:root{
+  --panel-w: 260px;
+  --panel-bg: #ffffff;
+  --border: rgba(0,0,0,.18);
+  --tile-gray:#e6e7ea;
+  --tile-pink:#d8bfc1;
+  --header-h: 64px;
+}
+
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background:#0e0e11;
+  font-family: ui-sans-serif, system-ui;
+  overflow: hidden;
+}
+
+.sidepanel{
+  position: fixed; top:0; left:0;
+  width: var(--panel-w);
+  height:100vh;
+  background: var(--panel-bg);
+  box-shadow:0 12px 40px rgba(0,0,0,.25);
+  transform:translateX(-260px);
+  transition:.28s ease;
+  z-index:1001;
+  display:flex;
+  flex-direction:column;
+}
+.sidepanel.open{ transform:translateX(0); }
+.sidepanel { z-index: 4000; }
+.backdrop  { z-index: 3990; }
+
+.btn-close{
+  font-size:22px;
+  padding:6px 12px;
+  border:2px solid #3a3a3a;
+  border-radius:8px;
+  background:#fff;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.p5-slot{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.p5-slot canvas{
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.btn-close:hover{ transform:translateY(-1px); }
+
+.panel-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px;
+  border-bottom:1px solid ;
+  background:#f6f7fb;
+}
+.brand-logo{
+  height:46px;
+  width:auto;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+
+.panel-nav{ padding:14px; }
+.panel-nav .w3-button{
+  width:100%; margin-bottom:12px;
+  border:1px solid;
+  background:#f1f1f4;
+  text-align:left;
+}
+
+.backdrop{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.35);
+  opacity:0; pointer-events:none;
+  transition:.28s ease;
+  z-index:1000;
+}
+.backdrop.show{ opacity:1; pointer-events:auto; }
+
+
+.page-header{
+  position: sticky; top: 0; z-index: 1100;
+  height: var(--header-h);   /* NEW */
+  padding: 0 20px;           /* NEW (remove vertical padding) */
+  display: flex; align-items: center;
+  background: rgba(14,14,17,.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.hamburger{
+  font-size:22px;
+  padding:8px 12px;
+  border:2px solid #3A3A3A;
+  border-radius:8px;
+  background:rgba(255,255,255,0.5);
+  cursor:pointer; color:#111;
+  transition:.2s ease;
+}
+.hamburger.hidden{ opacity:0; pointer-events:none; }
+
+
+#p5-holder{ padding:16px 20px; }
+
+.grid6{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  height: calc(100vh - var(--header-h)); 
+  min-height: unset;
+  border-top: none;                        
+}
+.tile{
+  position: relative;
+  display: block;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: #0e0e11;
+  transition: transform .18s ease, box-shadow .18s ease;
+  overflow: hidden;
+}
+
+.tile-img { display: none; }
+
+
+.tile:hover .tile-img{
+  transform: scale(1.03);
+}
+
+.tile::after{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  transition: background 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tile:hover::after{
+  background: rgba(0,0,0,0.20);
+}
+
+.hover-label{
+  position: absolute;
+  pointer-events: none;
+  padding: 10px 12px;
+  background: rgba(255,255,255,.75);
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,.15);
+  backdrop-filter: blur(6px);
+  font-weight: 700;
+  font-size: 14px;
+  color: #0e0e11;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+  z-index: 2;
+
+/* .gray{ background:var(--tile-gray); }
+.pink{ background:var(--tile-pink); }
+.r2{ filter: brightness(.82); }
+.r3{ filter: brightness(.68); } */
+
+.tile.label{
+  position:absolute; left:16px; bottom:14px;
+  padding:8px 10px; font-weight:600; font-size:14px;
+  background:rgba(255,255,255,.55);
+  border-radius:8px; backdrop-filter:blur(6px);
+}
+.tile:hover{ 
+  transform:translateY(0px); 
+  box-shadow:0 8px 20px rgba(0,0,0,.12); 
+ }
+
+/* Mobile */
+@media(max-width:760px){
+  .grid6{ grid-template-rows:repeat(6,minmax(140px,1fr)); }
+}
+
+.tile.label { display: none;}
+
+.hover-label{
+  position: absolute;
+  pointer-events: none;
+  padding: 10px 12px;
+  background: rgba(255,255,255,.75);
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,.15);
+  backdrop-filter: blur(6px);
+  font-weight: 700;
+  font-size: 14px;
+  color: #0e0e11;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+
+#p5-holder{ display: none;}
+.sidepanel{ overflow-y: auto; }

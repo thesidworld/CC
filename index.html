@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sidfolio</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/addons/p5.sound.min.js"></script>
+</head>
+
+<body>
+<aside id="sidepanel" class="sidepanel" aria-hidden="true">
+  <div class="panel-header">
+    <img src="logo.png" class="brand-logo" alt="Sidfolio Logo">
+    <button id="btnClose" class="btn-close" aria-label="Close menu">×</button>
+  </div>
+  <nav class="panel-nav">
+    <a href="https://sidfolio.webflow.io/" class="w3-button">Portfolio Website</a>
+    <a href="https://docs.google.com/document/d/1U_IhNDNh3V8qEDbYEFZlTJqTcBstb_p2-cSMJExyx_I/edit?usp=sharing" class="w3-button">Resume</a>
+    <a href="https://www.idmwearables.club/team/" class="w3-button">About</a>
+  </nav>
+</aside>
+
+  <div id="backdrop" class="backdrop"></div>
+  <header class="page-header">
+    <button id="menuToggle" class="hamburger" aria-expanded="false">&#9776;</button>
+  </header>
+  <div id="p5-holder"></div>
+
+<section class="grid6">
+<!-- TILE 1 -->
+<a class="tile" data-label="Maternity">
+  <div class="p5-slot" data-sketch="gridRotate"></div>
+</a>
+<!-- TILE 2 -->
+<a class="tile" data-label="round">
+  <div class="p5-slot"  data-sketch="roundround" data-autoplay="true"></div>
+</a>
+<!-- TILE 3 -->
+<a class="tile" data-label="Project 1" href="https://editor.p5js.org/tswdesigns11/full/vhUaYy3qv">
+  <div class="p5-slot" data-sketch="gridRotate" data-autoplay="true"></div>
+</a>
+
+<!-- TILE 4 -->
+  
+<a class="tile" data-label="Project 2">
+  <div class="p5-slot" data-sketch="colorWords" data-autoplay="true"></div>
+</a>
+
+<!-- TILE 5 -->
+  
+<a class="tile" data-label="Project 3" href="https://editor.p5js.org/tswdesigns11/full/uADuWw6-y">
+  <div class="p5-slot" data-sketch="bubblesSound" data-autoplay="true"></div>
+</a>
+  
+<!-- TILE 6 -->
+
+<a class="tile" data-label="Project 4" href="https://editor.p5js.org/tswdesigns11/full/0_2UBrm8x">
+  <div class="p5-slot" data-sketch="lerpEllipses" data-autoplay="true"></div>
+</a>
+</section>
+
+
+<script>
+    (function(){
+      const panel   = document.getElementById('sidepanel');
+      const backdrop = document.getElementById('backdrop');
+      const burger = document.getElementById('menuToggle');
+      const closer = document.getElementById('btnClose');
+
+      function openPanel(){
+        panel.classList.add('open');
+        backdrop.classList.add('show');
+        burger.classList.add('hidden');
+      }
+      function closePanel(){
+        panel.classList.remove('open');
+        backdrop.classList.remove('show');
+        burger.classList.remove('hidden');
+      }
+
+      burger.onclick = () => panel.classList.contains('open') ? closePanel() : openPanel();
+      closer.onclick = closePanel;
+      backdrop.onclick = closePanel;
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+    })();
+  </script>
+
+  <script src="sketch.js"></script>
+
+
+  <script>
+    function w3_open() {
+      document.getElementById("sidepanel").classList.add("open");
+      document.getElementById("backdrop").classList.add("show");
+    }
+
+    function w3_close() {
+      document.getElementById("sidepanel").classList.remove("open");
+      document.getElementById("backdrop").classList.remove("show");
+    }
+  </script>
+
+</body>
+</html>
